@@ -1,0 +1,9 @@
+{
+  "folders": [
+    "src/main/java/{{useCasePackagePath}}"
+  ],
+  "files": {
+    "templates/use-case/CasetestUseCase.java.mustache": "src/main/java/{{useCasePackagePath}}/{{useCaseClassName}}.java"
+  }
+}
+

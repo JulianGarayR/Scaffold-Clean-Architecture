@@ -1,0 +1,15 @@
+package {{adapterPackage}};
+
+import {{configModelPackage}}.{{s3PropertiesClass}};
+import {{operationsPackage}}.{{s3OperationsClass}};
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@RequiredArgsConstructor
+public class {{s3AdapterClass}} {
+
+    private final {{s3OperationsClass}} s3Operations;
+    private final {{s3PropertiesClass}} properties;
+}
+

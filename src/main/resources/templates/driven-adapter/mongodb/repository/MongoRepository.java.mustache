@@ -1,0 +1,10 @@
+package {{repositoryPackage}};
+
+import {{documentPackage}}.{{adapterDocumentClass}};
+import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.repository.query.QueryByExampleExecutor;
+
+public interface {{adapterRepositoryInterface}} extends MongoRepository<{{adapterDocumentClass}}, String>,
+        QueryByExampleExecutor<{{adapterDocumentClass}}> {
+}
+

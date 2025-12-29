@@ -1,0 +1,41 @@
+package {{adapterPackage}};
+
+import {{domainModelImport}};
+import {{domainGatewayImport}};
+import {{documentPackage}}.{{adapterDocumentClass}};
+import {{adapterBasePackage}}.helper.AdapterOperations;
+import {{repositoryPackage}}.{{adapterRepositoryInterface}};
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public class {{adapterAdapterClass}} extends AdapterOperations<{{domainModel}}, {{adapterDocumentClass}}, String, {{adapterRepositoryInterface}}>
+        implements {{domainGatewayInterface}} {
+
+    public {{adapterAdapterClass}}({{adapterRepositoryInterface}} repository, ObjectMapper mapper) {
+        super(repository, mapper, d -> mapper.convertValue(d, {{domainModel}}.class));
+    }
+
+    @Override
+    public {{domainModel}} save({{domainModel}} {{adapterVariableName}}) {
+        return super.save({{adapterVariableName}});
+    }
+
+    @Override
+    public List<{{domainModel}}> saveAll(List<{{domainModel}}> {{adapterVariableListName}}) {
+        return super.saveAll({{adapterVariableListName}});
+    }
+
+    @Override
+    public Optional<{{domainModel}}> findById(String id) {
+        return super.findById(id);
+    }
+
+    @Override
+    public List<{{domainModel}}> findAll() {
+        return super.findAll();
+    }
+}

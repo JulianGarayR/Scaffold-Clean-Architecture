@@ -1,0 +1,18 @@
+package {{configModelPackage}};
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+
+@ConfigurationProperties(prefix = "adapters.aws.s3")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class S3ConnectionProperties {
+    private String endpoint;
+    private String region;
+    private String bucketName;
+    private String accessKey;
+    private String secretKey;
+}

@@ -1,0 +1,11 @@
+{
+  "folders": [
+    "src/main/java/{{packagePath}}/infrastructure/entrypoint/controller",
+    "src/main/java/{{packagePath}}/infrastructure/entrypoint/controller/config"
+  ],
+  "files": {
+    "templates/entry-point/controller/RestController.java.mustache": "src/main/java/{{packagePath}}/infrastructure/entrypoint/controller/{{entryPointName}}.java",
+    "templates/entry-point/controller/config/CorsConfig.java.mustache": "src/main/java/{{packagePath}}/infrastructure/entrypoint/controller/config/CorsConfig.java",
+    "templates/entry-point/controller/config/SecurityHeadersFilter.java.mustache": "src/main/java/{{packagePath}}/infrastructure/entrypoint/controller/config/SecurityHeadersFilter.java"
+  }
+}

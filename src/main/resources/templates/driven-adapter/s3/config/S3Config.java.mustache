@@ -1,0 +1,51 @@
+package {{configPackage}};
+
+import {{configModelPackage}}.{{s3PropertiesClass}};
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
+import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
+import software.amazon.awssdk.auth.credentials.ProfileCredentialsProvider;
+import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
+import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.S3ClientBuilder;
+import software.amazon.awssdk.services.s3.S3Configuration;
+
+import java.net.URI;
+
+@Configuration
+@EnableConfigurationProperties({{s3PropertiesClass}}.class)
+public class S3Config {
+
+    @Profile({"dev", "cer", "pdn", "default"})
+    @Bean
+    public S3Client s3Client({{s3PropertiesClass}} s3Properties) {
+        S3ClientBuilder builder = S3Client.builder()
+                .credentialsProvider(StaticCredentialsProvider.create(AwsBasicCredentials.create(
+                        s3Properties.getAccessKey(), s3Properties.getSecretKey())))
+                .region(Region.of(s3Properties.getRegion()))
+                .serviceConfiguration(S3Configuration.builder()
+                        .pathStyleAccessEnabled(true)
+                        .build());
+
+        if (s3Properties.getEndpoint() != null && !s3Properties.getEndpoint().isBlank()) {
+            builder = builder.endpointOverride(URI.create(s3Properties.getEndpoint()));
+        }
+
+        return builder.build();
+    }
+
+    @Profile("local")
+    @Bean
+    public S3Client localS3Client({{s3PropertiesClass}} s3Properties) {
+        return S3Client.builder()
+                .endpointOverride(URI.create(s3Properties.getEndpoint()))
+                .serviceConfiguration(S3Configuration.builder()
+                        .pathStyleAccessEnabled(true)
+                        .build())
+                .credentialsProvider(ProfileCredentialsProvider.create("default"))
+                .build();
+    }
+}

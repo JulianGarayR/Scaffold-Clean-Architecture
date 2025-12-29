@@ -1,0 +1,15 @@
+{
+  "folders": [
+    "src/main/java/{{adapterBasePath}}/adapter",
+    "src/main/java/{{adapterBasePath}}/config",
+    "src/main/java/{{adapterBasePath}}/config/model",
+    "src/main/java/{{adapterBasePath}}/helper"
+  ],
+  "files": {
+    "templates/driven-adapter/s3/adapter/S3Adapter.java.mustache": "src/main/java/{{adapterPackagePath}}/{{s3AdapterClass}}.java",
+    "templates/driven-adapter/s3/config/S3Config.java.mustache": "src/main/java/{{configPackagePath}}/{{s3ConfigClass}}.java",
+    "templates/driven-adapter/s3/config/model/S3ConnectionProperties.java.mustache": "src/main/java/{{configModelPackagePath}}/{{s3PropertiesClass}}.java",
+    "templates/driven-adapter/s3/helper/S3Operations.java.mustache": "src/main/java/{{operationsPackagePath}}/{{s3OperationsClass}}.java"
+  }
+}
+

@@ -1,0 +1,20 @@
+package {{gatewayPackage}};
+
+{{#gatewayCrud}}
+import {{modelPackage}}.{{modelClassName}};
+
+import java.util.List;
+import java.util.Optional;
+{{/gatewayCrud}}
+
+public interface {{modelClassName}}Repository {
+{{#gatewayCrud}}
+    {{modelClassName}} save({{modelClassName}} {{gatewayInstanceName}});
+
+    List<{{modelClassName}}> saveAll(List<{{modelClassName}}> {{gatewayListInstanceName}});
+
+    Optional<{{modelClassName}}> findById(String id);
+
+    List<{{modelClassName}}> findAll();
+{{/gatewayCrud}}
+}

@@ -1,0 +1,11 @@
+{
+  "folders": [
+    "src/main/java/{{modelPackagePath}}",
+    "src/main/java/{{gatewayPackagePath}}"
+  ],
+  "files": {
+    "templates/domain-model/Model.java.mustache": "src/main/java/{{modelPackagePath}}/{{modelClassName}}.java",
+    "templates/domain-model/Gateway.java.mustache": "src/main/java/{{gatewayPackagePath}}/{{modelClassName}}Repository.java"
+  }
+}
+

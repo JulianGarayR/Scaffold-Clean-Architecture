@@ -1,0 +1,12 @@
+{
+  "folders": [
+    "src/main/java/{{packagePath}}",
+    "src/main/java/{{baseApplicationPackagePath}}"
+  ],
+  "files": {
+    "templates/project/pom.xml.mustache": "pom.xml",
+    "templates/project/MainApplication.java.mustache": "src/main/java/{{baseApplicationPackagePath}}/{{mainClassName}}.java",
+    "templates/project/readme.md.mustache": "README.md",
+    "templates/project/gitignore.mustache": ".gitignore"
+  }
+}

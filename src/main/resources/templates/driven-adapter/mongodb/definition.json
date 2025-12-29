@@ -1,0 +1,18 @@
+{
+  "folders": [
+    "src/main/java/{{adapterBasePath}}/adapter",
+    "src/main/java/{{adapterBasePath}}/repository",
+    "src/main/java/{{adapterBasePath}}/document",
+    "src/main/java/{{adapterBasePath}}/config",
+    "src/main/java/{{adapterBasePath}}/helper"
+  ],
+  "files": {
+    "templates/driven-adapter/mongodb/config/MongoConfig.java.mustache": "src/main/java/{{adapterBasePath}}/config/MongoConfig.java",
+    "templates/driven-adapter/mongodb/config/MongoDBSecret.java.mustache": "src/main/java/{{adapterBasePath}}/config/MongoDBSecret.java",
+    "templates/driven-adapter/mongodb/helper/AdapterOperations.java.mustache": "src/main/java/{{adapterBasePath}}/helper/AdapterOperations.java",
+    "templates/driven-adapter/mongodb/document/AdapterDocument.java.mustache": "src/main/java/{{documentPackagePath}}/{{adapterDocumentClass}}.java",
+    "templates/driven-adapter/mongodb/repository/MongoRepository.java.mustache": "src/main/java/{{repositoryPackagePath}}/{{adapterRepositoryInterface}}.java",
+    "templates/driven-adapter/mongodb/adapter/Adapter.java.mustache": "src/main/java/{{adapterPackagePath}}/{{adapterAdapterClass}}.java",
+    "templates/driven-adapter/mongodb/ObjectMapperConfig.java.mustache": "src/main/java/{{packagePath}}/config/ObjectMapperConfig.java"
+  }
+}

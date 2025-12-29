@@ -1,0 +1,10 @@
+{
+  "folders": [
+    "src/main/java/{{packagePath}}/infrastructure/entrypoint/kafka",
+    "src/main/java/{{packagePath}}/infrastructure/entrypoint/kafka/config"
+  ],
+  "files": {
+    "templates/entry-point/kafka/KafkaConsumer.java.mustache": "src/main/java/{{packagePath}}/infrastructure/entrypoint/kafka/{{entryPointName}}.java",
+    "templates/entry-point/kafka/config/KafkaConfig.java.mustache": "src/main/java/{{packagePath}}/infrastructure/entrypoint/kafka/config/KafkaConfig.java"
+  }
+}
